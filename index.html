@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoomylooDesigns — Books by Loomis Green</title>
+<meta name="description" content="Bold &amp; Easy colouring books, notebooks, music books and journals by Loomis Green — all of them on Amazon.">
+<meta property="og:title" content="LoomylooDesigns — Books by Loomis Green">
+<meta property="og:description" content="Bold &amp; Easy colouring books, notebooks, music books and journals — directly on Amazon.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#12051f">
+<style>
+  :root{
+    --bg0:#0d0418; --bg1:#1b0730; --bg2:#341058; --bg3:#5a1387;
+    --ink:#ffffff; --muted:#c9b6e8; --dim:#9c86bd;
+    --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09);
+    --line:rgba(255,255,255,.12);
+    --gold:#ffcf5c; --gold2:#ffe9a8; --pink:#ff6ac1; --violet:#9d6cff;
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(1100px 620px at 12% -10%, var(--bg3) 0%, transparent 60%),
+      radial-gradient(900px 520px at 105% 6%, #6b0f68 0%, transparent 55%),
+      radial-gradient(800px 500px at 50% 110%, #2b0f52 0%, transparent 60%),
+      linear-gradient(165deg, var(--bg1) 0%, var(--bg0) 78%);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+
+  /* ---------- top bar ---------- */
+  .top{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:14px clamp(16px,4vw,40px);
+    background:rgba(13,4,24,.62);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .mark{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .mark img{width:34px;height:34px;border-radius:9px;display:block}
+  .mark b{font-size:17px;letter-spacing:-.01em;font-weight:800;
+    background:linear-gradient(180deg,#fff,#d9bcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav{display:flex;gap:22px}
+  .nav a{font-size:14px;color:var(--muted);text-decoration:none;font-weight:600}
+  .nav a:hover{color:var(--gold)}
+  @media (max-width:600px){ .nav{display:none} }
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(46px,8vw,104px) 0 clamp(28px,4vw,46px);text-align:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;
+    color:var(--gold);border:1px solid rgba(255,207,92,.32);
+    background:rgba(255,207,92,.07);padding:8px 15px;border-radius:999px;
+  }
+  h1{
+    margin:22px auto 0; max-width:15ch;
+    font-size:clamp(38px,7.4vw,78px); line-height:1.02; letter-spacing:-.035em; font-weight:900;
+    background:linear-gradient(180deg,#fff 0%,#ffe9a8 52%,var(--gold) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 0 rgba(0,0,0,.28));
+  }
+  .hero p.sub{
+    margin:22px auto 0; max-width:56ch; color:var(--muted);
+    font-size:clamp(16px,2.2vw,19px); line-height:1.55;
+  }
+  .hero .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15px;
+    padding:14px 24px;border-radius:14px;transition:transform .14s ease, filter .14s ease;
+  }
+  .btn.primary{
+    color:#2a0b45;background:linear-gradient(180deg,var(--gold2),var(--gold));
+    box-shadow:0 12px 30px rgba(255,207,92,.24), inset 0 1px 0 #fff;
+  }
+  .btn.ghost{color:var(--ink);border:1px solid var(--line);background:var(--card)}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+
+  /* ---------- filter chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:8px 0 30px}
+  .chip{
+    cursor:pointer;font:inherit;font-weight:700;font-size:13.5px;
+    color:var(--muted);background:var(--card);border:1px solid var(--line);
+    padding:9px 17px;border-radius:999px;transition:.15s ease;
+  }
+  .chip:hover{color:#fff;border-color:rgba(255,207,92,.45)}
+  .chip.on{color:#2a0b45;background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent}
+
+  /* ---------- sections ---------- */
+  section{padding:6px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin:38px 0 18px;flex-wrap:wrap}
+  .sec-head h2{margin:0;font-size:clamp(22px,3.2vw,30px);letter-spacing:-.02em}
+  .sec-head span{color:var(--dim);font-size:14px;font-weight:600}
+
+  /* ---------- grid & cards ---------- */
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:900px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr} .thumb{height:210px} }
+  .card{
+    position:relative;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px 16px;
+    box-shadow:0 14px 36px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    text-decoration:none;
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(255,207,92,.5);
+    box-shadow:0 24px 54px rgba(0,0,0,.5), 0 0 0 1px rgba(255,207,92,.28) inset}
+  .thumb{
+    display:flex;align-items:center;justify-content:center;
+    height:232px;margin-bottom:16px;
+  }
+  /* keep every cover's own aspect ratio — square stays square, 3:4 stays 3:4, no white padding */
+  .thumb img{
+    height:100%;width:auto;max-width:100%;display:block;
+    border-radius:10px;
+    box-shadow:0 14px 28px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.2);
+    transition:transform .25s ease;
+  }
+  .card:hover .thumb img{transform:scale(1.03) rotate(-.6deg)}
+  .card h3{margin:0;font-size:16.5px;line-height:1.28;letter-spacing:-.01em}
+  .card p{margin:6px 0 0;color:var(--muted);font-size:13.5px;line-height:1.42}
+  .card .meta{
+    margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .tag{
+    font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--gold);background:rgba(255,207,92,.1);border:1px solid rgba(255,207,92,.28);
+    padding:5px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .go{font-size:13.5px;font-weight:800;color:#fff;display:inline-flex;align-items:center;gap:6px}
+  .card:hover .go{color:var(--gold)}
+  .go i{font-style:normal;transition:transform .18s ease}
+  .card:hover .go i{transform:translateX(3px)}
+
+  /* ---------- about ---------- */
+  .about{
+    margin:56px 0 8px;padding:30px clamp(20px,4vw,40px);border-radius:var(--radius);
+    background:linear-gradient(135deg,rgba(157,108,255,.16),rgba(255,106,193,.09));
+    border:1px solid rgba(255,255,255,.12);
+    display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between;
+  }
+  .about div{max-width:62ch}
+  .about h2{margin:0 0 8px;font-size:clamp(20px,2.8vw,26px);letter-spacing:-.02em}
+  .about p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+
+  footer{
+    margin:56px 0 44px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1);
+    color:var(--dim);font-size:13.5px;line-height:1.7;text-align:center;
+  }
+  footer b{color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top">
+    <img src="favicon.svg" alt="">
+    <b>LoomylooDesigns</b>
+  </a>
+  <nav class="nav">
+    <a href="#colouring">Colouring books</a>
+    <a href="#other">Notebooks &amp; music</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <span class="eyebrow">Bold &amp; Easy · made by hand</span>
+    <h1>Books that are fun to hold.</h1>
+    <p class="sub">Colouring books with big, bold lines, plus notebooks, music books and journals.
+      Every title is published by Loomis Green — tap a cover and it opens straight on Amazon.</p>
+    <div class="actions">
+      <a class="btn primary" href="#colouring">See the colouring books</a>
+      <a class="btn ghost" href="#other">All titles</a>
+    </div>
+  </section>
+
+  <div class="chips" role="tablist" aria-label="Filter books">
+    <button class="chip on" data-filter="all">All books</button>
+    <button class="chip" data-filter="colouring">Colouring books</button>
+    <button class="chip" data-filter="other">Notebooks &amp; music</button>
+  </div>
+
+  <section id="colouring">
+    <div class="sec-head">
+      <h2>Bold &amp; Easy Colouring Books</h2>
+      <span>50 big motifs · one side printed · thick lines</span>
+    </div>
+    <div class="grid">
+
+      <a class="card" data-cat="colouring" href="https://www.amazon.de/dp/B0HXZH1M5H" target="_blank" rel="noopener">
+        <div class="thumb"><img src="images/boy-power.jpg" alt="Boy Power – Abenteuer &amp; Action colouring book cover" loading="lazy"></div>
+        <h3>Boy Power – Abenteuer &amp; Action</h3>
+        <p>Bold &amp; Easy Ausmalbuch · 50 große Motive für Abenteurer</p>
+        <div class="meta"><span class="tag">amazon.de</span><span class="go">View on Amazon <i>→</i></span></div>
+      </a>
+
+      <a class="card" data-cat="colouring" href="https://www.amazon.de/dp/B0HY51ZJX2" target="_blank" rel="noopener">
+        <div class="thumb"><img src="images/girlie-power.jpg" alt="Girlie Power – Mode &amp; Frisuren colouring book cover" loading="lazy"></div>
+        <h3>Girlie Power – Mode &amp; Frisuren</h3>
+        <p>Bold &amp; Easy Ausmalbuch · 50 große Motive zum Entspannen</p>
+        <div class="meta"><span class="tag">amazon.de</span><span class="go">View on Amazon <i>→</i></span></div>
+      </a>
+
+      <a class="card" data-cat="colouring" href="https://www.amazon.com/dp/B0HXYVQ4ZL" target="_blank" rel="noopener">
+        <div class="thumb"><img src="images/tiana.jpg" alt="Tiana Lil Queen – Bold &amp; Easy Colouring Book cover" loading="lazy"></div>
+        <h3>Tiana Lil Queen – Bold &amp; Easy Colouring Book</h3>
+        <p>45 big, bold and easy colouring pages for kids</p>
+        <div class="meta"><span class="tag">amazon.com</span><span class="go">View on Amazon <i>→</i></span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="other">
+    <div class="sec-head">
+      <h2>Notebooks, Journals &amp; Music</h2>
+      <span>Paperbacks and Kindle editions</span>
+    </div>
+    <div class="grid">
+
+      <a class="card" data-cat="other" href="https://www.amazon.com/dp/B0BPGGF5K9" target="_blank" rel="noopener">
+        <div class="thumb"><img src="images/my-guitar-tabs.jpg" alt="My Guitar Tabs notebook cover" loading="lazy"></div>
+        <h3>My Guitar Tabs</h3>
+        <p>Guitar tablature notebook · standard staff &amp; tablature · 100 pages</p>
+        <div class="meta"><span class="tag">amazon.com</span><span class="go">View on Amazon <i>→</i></span></div>
+      </a>
+
+      <a class="card" data-cat="other" href="https://www.amazon.com/dp/B0BPGQ66G3" target="_blank" rel="noopener">
+        <div class="thumb"><img src="images/music-staff-paper.jpg" alt="Music Staff Paper cover" loading="lazy"></div>
+        <h3>Music Staff Paper</h3>
+        <p>Blank sheet music · 9 staves · 75 pages</p>
+        <div class="meta"><span class="tag">amazon.com</span><span class="go">View on Amazon <i>→</i></span></div>
+      </a>
+
+      <a class="card" data-cat="other" href="https://www.amazon.com/dp/B0BPQGN4R2" target="_blank" rel="noopener">
+        <div class="thumb"><img src="images/your-notes-paperback.jpg" alt="Your Notes paperback cover" loading="lazy"></div>
+        <h3>Your Notes – Notizbuch</h3>
+        <p>Keep track of your creative thoughts · paperback</p>
+        <div class="meta"><span class="tag">amazon.com</span><span class="go">View on Amazon <i>→</i></span></div>
+      </a>
+
+      <a class="card" data-cat="other" href="https://www.amazon.com/dp/B0BNMBNQBN" target="_blank" rel="noopener">
+        <div class="thumb"><img src="images/your-notes-kindle.jpg" alt="Your Notes Kindle edition cover" loading="lazy"></div>
+        <h3>Your Notes – Kindle Edition</h3>
+        <p>Keep track of your creative thoughts · eBook</p>
+        <div class="meta"><span class="tag">amazon.com</span><span class="go">View on Amazon <i>→</i></span></div>
+      </a>
+
+      <a class="card" data-cat="other" href="https://www.amazon.com/dp/B0BQG3HBHB" target="_blank" rel="noopener">
+        <div class="thumb"><img src="images/blood-pressure-log.jpg" alt="My Blood Pressure Log cover" loading="lazy"></div>
+        <h3>My Blood Pressure Log</h3>
+        <p>Monitor your blood pressure at home · 100 pages</p>
+        <div class="meta"><span class="tag">amazon.com</span><span class="go">View on Amazon <i>→</i></span></div>
+      </a>
+
+      <a class="card" data-cat="other" href="https://www.amazon.com/s?k=Loomis+Green" target="_blank" rel="noopener" style="justify-content:center;align-items:center;text-align:center;min-height:360px">
+        <div style="font-size:44px;line-height:1;margin-bottom:14px">✨</div>
+        <h3 style="font-size:20px">More titles on Amazon</h3>
+        <p style="max-width:32ch">See every Loomis Green book in one place — new colouring books land every month.</p>
+        <div class="meta" style="justify-content:center"><span class="go">Search Loomis Green <i>→</i></span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div>
+      <h2>About LoomylooDesigns</h2>
+      <p>We are a small independent studio in Berlin. Every cover and every page is drawn, authored and
+        published by Loomis Green. If you like a book, a review on Amazon helps more than anything.</p>
+    </div>
+    <a class="btn primary" href="https://www.amazon.com/s?k=Loomis+Green" target="_blank" rel="noopener">Find us on Amazon</a>
+  </section>
+
+  <footer>
+    <b>© LoomylooDesigns · Loomis Green</b><br>
+    All titles are available on Amazon.de and Amazon.com — search for “Loomis Green”.
+  </footer>
+
+</main>
+
+<script>
+  (function(){
+    var chips = document.querySelectorAll('.chip');
+    var cards = document.querySelectorAll('.card');
+    chips.forEach(function(chip){
+      chip.addEventListener('click', function(){
+        chips.forEach(function(c){ c.classList.toggle('on', c === chip); });
+        var f = chip.dataset.filter;
+        cards.forEach(function(card){
+          var show = (f === 'all' || card.dataset.cat === f);
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
